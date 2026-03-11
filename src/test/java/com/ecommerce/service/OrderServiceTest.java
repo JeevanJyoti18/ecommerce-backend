@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -36,6 +37,9 @@ public class OrderServiceTest {
 
     @Mock
     private ProductRepository productRepository;
+
+    @Mock
+    private EmailService emailService;
 
     @InjectMocks
     private OrderService orderService;
@@ -79,8 +83,10 @@ public class OrderServiceTest {
         savedOrder.setId(1L);
         savedOrder.setUser(user);
         savedOrder.setTotalAmount(BigDecimal.valueOf(1000));
+        savedOrder.setOrderDate(LocalDateTime.now());
         savedOrder.setPaymentStatus(PaymentStatus.SUCCESS);
         savedOrder.setOrderStatus(OrderStatus.PLACED);
+        savedOrder.setPaymentMode(PaymentMode.CREDIT_CARD);
         savedOrder.setItems(new ArrayList<>());
         
         when(orderRepository.save(any(Order.class))).thenReturn(savedOrder);

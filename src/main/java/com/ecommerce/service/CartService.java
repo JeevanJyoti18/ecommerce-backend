@@ -34,10 +34,10 @@ public class CartService {
     public CartDTO getCart(String userEmail) {
         User user = userRepository.findByEmail(userEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
-        
+
         Cart cart = cartRepository.findByUserId(user.getId())
-                .orElseThrow(() -> new ResourceNotFoundException("Cart not found for user"));
-        
+                .orElseGet(() -> createCartForUser(user));
+
         return mapToCartDTO(cart);
     }
 
@@ -51,7 +51,7 @@ public class CartService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         Cart cart = cartRepository.findByUserId(user.getId())
-                .orElseThrow(() -> new ResourceNotFoundException("Cart not found for user"));
+                .orElseGet(() -> createCartForUser(user));
 
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
@@ -164,5 +164,12 @@ public class CartService {
                 .totalPrice(cart.getTotalPrice())
                 .items(items)
                 .build();
+    }
+
+    private Cart createCartForUser(User user) {
+        Cart cart = Cart.builder()
+                .user(user)
+                .build();
+        return cartRepository.save(cart);
     }
 }

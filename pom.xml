@@ -76,6 +76,12 @@
 			<version>2.5.0</version>
 		</dependency>
 
+		<!-- Spring Mail for order confirmations -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
 		<!-- ModelMapper for DTO mapping -->
 		<dependency>
 			<groupId>org.modelmapper</groupId>

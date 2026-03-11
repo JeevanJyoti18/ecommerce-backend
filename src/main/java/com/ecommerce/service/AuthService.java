@@ -12,6 +12,7 @@ import com.ecommerce.repository.CartRepository;
 import com.ecommerce.repository.UserRepository;
 import com.ecommerce.utils.JwtUtils;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class AuthService {
 
@@ -57,6 +59,7 @@ public class AuthService {
         }
 
         String jwtToken = jwtUtils.generateToken(savedUser);
+        log.info("User registered: id={}, email={}, role={}", savedUser.getId(), savedUser.getEmail(), savedUser.getRole());
 
         return AuthResponse.builder()
                 .token(jwtToken)
@@ -79,6 +82,7 @@ public class AuthService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         String jwtToken = jwtUtils.generateToken(user);
+        log.info("User logged in: id={}, email={}", user.getId(), user.getEmail());
 
         return AuthResponse.builder()
                 .token(jwtToken)

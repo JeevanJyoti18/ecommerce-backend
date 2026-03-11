@@ -7,6 +7,7 @@ import com.ecommerce.exception.BadRequestException;
 import com.ecommerce.exception.ResourceNotFoundException;
 import com.ecommerce.repository.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class OrderService {
 
     private final OrderRepository orderRepository;
@@ -93,6 +95,7 @@ public class OrderService {
         }
 
         Order savedOrder = orderRepository.save(order);
+        log.info("Order created: id={}, user={}, total={}, paymentStatus={}", savedOrder.getId(), userEmail, savedOrder.getTotalAmount(), paymentStatus);
 
         if (paymentStatus == PaymentStatus.SUCCESS) {
             emailService.sendOrderConfirmation(user.getEmail(), savedOrder);
